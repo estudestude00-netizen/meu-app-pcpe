@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vade Mecum Estratégico - PCPE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        police: {
+                            50: '#f0f4f8',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            accent: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-police-50 text-police-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Barra Superior -->
+    <header class="bg-police-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-police-accent p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">Vade Mecum PCPE</h1>
+                    <p class="text-xs text-slate-400">Estratégico & Focado em Concursos</p>
+                </div>
+            </div>
+            <button onclick="toggleModal('infoModal')" class="text-slate-300 hover:text-white transition">
+                <i class="fa-solid fa-circle-info text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navegação por Abas (App Style) -->
+    <nav class="bg-white border-b border-slate-200 sticky top-[73px] z-40 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-around">
+            <button onclick="switchTab('leis')" id="btn-leis" class="flex-1 py-3 text-center font-medium text-sm text-police-accent border-b-2 border-police-accent transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Leis</span>
+            </button>
+            <button onclick="switchTab('flashcards')" id="btn-flashcards" class="flex-1 py-3 text-center font-medium text-sm text-slate-500 hover:text-police-900 border-b-2 border-transparent transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-clone"></i>
+                <span>Flashcards</span>
+            </button>
+            <button onclick="switchTab('questoes')" id="btn-questoes" class="flex-1 py-3 text-center font-medium text-sm text-slate-500 hover:text-police-900 border-b-2 border-transparent transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-clipboard-question"></i>
+                <span>Questões</span>
+            </button>
+            <button onclick="switchTab('desempenho')" id="btn-desempenho" class="flex-1 py-3 text-center font-medium text-sm text-slate-500 hover:text-police-900 border-b-2 border-transparent transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Painel</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full pb-20">
+
+        <!-- AB 1: LEIS -->
+        <section id="tab-leis" class="space-y-6">
+            <!-- Filtro de Matérias -->
+            <div class="flex gap-2 overflow-x-auto pb-2">
+                <button onclick="filterMateria('todas')" class="px-4 py-1.5 bg-police-900 text-white text-xs font-semibold rounded-full whitespace-nowrap shadow-sm">Todas</button>
+                <button onclick="filterMateria('constitucional')" class="px-4 py-1.5 bg-white text-slate-700 border border-slate-300 text-xs font-semibold rounded-full whitespace-nowrap hover:bg-slate-100">Dir. Constitucional</button>
+                <button onclick="filterMateria('penal')" class="px-4 py-1.5 bg-white text-slate-700 border border-slate-300 text-xs font-semibold rounded-full whitespace-nowrap hover:bg-slate-100">Dir. Penal</button>
+                <button onclick="filterMateria('processual')" class="px-4 py-1.5 bg-white text-slate-700 border border-slate-300 text-xs font-semibold rounded-full whitespace-nowrap hover:bg-slate-100">Processo Penal</button>
+                <button onclick="filterMateria('extravagante')" class="px-4 py-1.5 bg-white text-slate-700 border border-slate-300 text-xs font-semibold rounded-full whitespace-nowrap hover:bg-slate-100">Extravagante</button>
+            </div>
+
+            <!-- Card de Artigo - Exemplo 1 -->
+            <div class="materia-card penal bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-3">
+                <div class="flex justify-between items-center text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    <span class="bg-blue-50 text-police-accent px-2.5 py-1 rounded">Direito Penal</span>
+                    <span>Art. 121 - CP</span>
+                </div>
+                <h2 class="text-base font-bold text-slate-800">Homicídio Simples e Qualificado</h2>
+                <p class="text-slate-700 text-sm leading-relaxed border-l-4 border-police-accent pl-3 py-1 bg-slate-50 rounded-r">
+                    Matar alguém:<br>
+                    <strong>Pena:</strong> reclusão, de seis a vinte anos.<br>
+                    § 2° Se o homicídio é cometido: [...] IV - à traição, de emboscada, ou mediante dissimulação ou outro recurso que dificulte ou torne impossível a defesa do ofendido.
+                </p>
+                <!-- Alerta Jurisprudência -->
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 space-y-1">
+                    <div class="font-bold flex items-center space-x-1">
+                        <i class="fa-solid fa-gavel text-amber-600"></i>
+                        <span>Jurisprudência STJ/STF</span>
+                    </div>
+                    <p>O reconhecimento da qualificadora da surpresa exige que a atuação do agente seja inesperada, surpreendendo a vítima, o que reduz sua capacidade de defesa.</p>
+                </div>
+                <!-- Dica da Banca -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-900 space-y-1">
+                    <div class="font-bold flex items-center space-x-1">
+                        <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                        <span>Foco de Banca</span>
+                    </div>
+                    <p>As bancas costumam tentar confundir o candidato acerca do privilégio (causa de diminuição de pena) com as qualificadoras objetivas e subjetivas.</p>
+                </div>
+            </div>
+
+            <!-- Card de Artigo - Exemplo 2 -->
+            <div class="materia-card processual bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-3">
+                <div class="flex justify-between items-center text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    <span class="bg-blue-50 text-police-accent px-2.5 py-1 rounded">Processo Penal</span>
+                    <span>Art. 5º - CPP</span>
+                </div>
+                <h2 class="text-base font-bold text-slate-800">Inquérito Policial - Formas de Instauração</h2>
+                <p class="text-slate-700 text-sm leading-relaxed border-l-4 border-police-accent pl-3 py-1 bg-slate-50 rounded-r">
+                    Nos crimes de ação pública o inquérito policial será iniciado:<br>
+                    I - de ofício;<br>
+                    II - mediante requisição da autoridade judiciária ou do Ministério Público;<br>
+                    III - a requerimento do ofendido ou de quem tiver qualidade para representá-lo.
+                </p>
+                <!-- Dica da Banca -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-900 space-y-1">
+                    <div class="font-bold flex items-center space-x-1">
+                        <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                        <span>Foco de Banca</span>
+                    </div>
+                    <p>Atenção: O juiz <strong>não pode</strong> mais iniciar inquérito de ofício após as alterações legislativas recentes (Pacote Anticrime e Juiz das Garantias).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AB 2: FLASHCARDS -->
+        <section id="tab-flashcards" class="hidden space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="text-lg font-bold text-slate-800">Flashcards de Memorização</h2>
+                <p class="text-xs text-slate-500">Toque no cartão para ver a resposta correta.</p>
+            </div>
+
+            <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm min-h-[220px] flex flex-col justify-between cursor-pointer transition transform hover:shadow-md" onclick="flipCard(this)">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-600 px-2 py-0.5 rounded">Mnemônico / Prazos</span>
+                    <p id="card-content" class="text-base font-semibold text-slate-800 mt-4 text-center">
+                        Qual o prazo para conclusão do IP quando o indiciado estiver preso (regime geral)?
+                    </p>
+                </div>
+                <div class="text-center text-xs text-slate-400 mt-4 pt-4 border-t border-slate-100">
+                    <i class="fa-solid fa-rotate text-police-accent"></i> Toque para revelar resposta
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-4">
+                <button onclick="alert('Marcado para revisar!')" class="px-5 py-2 bg-red-100 text-red-700 text-xs font-bold rounded-lg hover:bg-red-200 transition">Não lembrei</button>
+                <button onclick="alert('Excelente! Mantido.')" class="px-5 py-2 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg hover:bg-emerald-200 transition">Lembrei!</button>
+            </div>
+        </section>
+
+        <!-- AB 3: QUESTÕES -->
+        <section id="tab-questoes" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+                <div class="flex justify-between items-center text-xs text-slate-500 font-semibold">
+                    <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded">Questão Inédita • PCPE</span>
+                    <span>Direito Penal</span>
+                </div>
+                <p class="text-sm font-medium text-slate-800">
+                    Acerca dos crimes contra a vida, assinale a alternativa correta com base no entendimento pacificado do STJ e Código Penal.
+                </p>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-start space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                        <input type="radio" name="q1" class="mt-1">
+                        <span class="text-slate-700">A) O homicídio privilegiado não pode ser cumulado com qualificadoras de natureza subjetiva.</span>
+                    </label>
+                    <label class="flex items-start space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                        <input type="radio" name="q1" class="mt-1">
+                        <span class="text-slate-700">B) O juiz pode iniciar o inquérito policial de ofício caso haja requisição do Ministério Público.</span>
+                    </label>
+                </div>
+                <button onclick="alert('Resposta Registrada!')" class="w-full py-2.5 bg-police-900 text-white rounded-lg text-xs font-bold hover:bg-police-800 transition">Responder</button>
+            </div>
+        </section>
+
+        <!-- AB 4: PAINEL DE DESEMPENHO -->
+        <section id="tab-desempenho" class="hidden space-y-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-2xl font-black text-police-accent">78%</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Acurácia Geral</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-2xl font-black text-emerald-600">42</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Artigos Revisados</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm text-slate-800">Progresso por Matéria</h3>
+                <div class="space-y-2 text-xs">
+                    <div>
+                        <div class="flex justify-between font-semibold mb-1"><span>Direito Constitucional</span><span>85%</span></div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-police-accent h-full w-[85%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-semibold mb-1"><span>Direito Penal</span><span>70%</span></div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-police-accent h-full w-[70%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Informações -->
+    <div id="infoModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl">
+            <h3 class="font-bold text-base text-slate-800">Sobre o Aplicativo</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Vade Mecum Estratégico desenvolvido sob medida para focar nos artigos mais cobrados, jurisprudências essenciais e mnemônicos práticos para carreiras policiais.
+            </p>
+            <button onclick="toggleModal('infoModal')" class="w-full py-2 bg-police-900 text-white rounded-lg text-xs font-bold">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Scripts de Interatividade -->
+    <script>
+        function switchTab(tabId) {
+            ['leis', 'flashcards', 'questoes', 'desempenho'].forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+                document.getElementById('btn-' + id).className = "flex-1 py-3 text-center font-medium text-sm text-slate-500 hover:text-police-900 border-b-2 border-transparent transition flex items-center justify-center space-x-2";
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).className = "flex-1 py-3 text-center font-medium text-sm text-police-accent border-b-2 border-police-accent transition flex items-center justify-center space-x-2";
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+
+        function filterMateria(materia) {
+            const cards = document.querySelectorAll('.materia-card');
+            cards.forEach(card => {
+                if(materia === 'todas' || card.classList.contains(materia)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        let flipped = false;
+        function cardFlipAnimation(el) {
+            const content = document.getElementById('card-content');
+            if (!flipped) {
+                content.innerHTML = "<strong>Resposta:</strong> 10 (dez) dias, contados a partir da execução da prisão (prorrogável mediante representação fundamentada).";
+                flipped = true;
+            } else {
+                content.innerHTML = "Qual o prazo para conclusão do IP quando o indiciado estiver preso (regime geral)?";
+                flipped = false;
+            }
+        }
+        // Atribuir ao flashcard
+        document.querySelector('#tab-flashcards .cursor-pointer').onclick = function() {
+            cardFlipAnimation(this);
+        }
+    </script>
+</body>
+</html>
